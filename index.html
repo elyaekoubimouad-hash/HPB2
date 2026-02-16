@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>rayhana ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff3366;
+            --secondary: #ff85a2;
+            --dark-bg: #05050a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100vh; width: 100vw;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* --- BACKGROUND TICKER --- */
+        .bg-ticker-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #05050a 100%);
+            display: flex; flex-direction: column; justify-content: space-around;
+            overflow: hidden; opacity: 0.12;
+        }
+
+        .ticker-row { display: flex; white-space: nowrap; width: fit-content; }
+        .ticker-text {
+            font-size: 8rem; font-weight: 900; text-transform: uppercase;
+            margin-right: 50px; color: white; text-shadow: 0 0 20px var(--primary);
+        }
+
+        .scroll-right { animation: scrollRight 25s linear infinite; }
+        .scroll-left { animation: scrollLeft 25s linear infinite; }
+        @keyframes scrollRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+        @keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* --- UI ELEMENTS --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px; padding: 50px 30px;
+            width: 90%; max-width: 400px; text-align: center;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .step-tag { font-size: 0.65rem; letter-spacing: 5px; color: var(--secondary); text-transform: uppercase; margin-bottom: 25px; display: block; }
+        h2 { font-size: 1.3rem; margin-bottom: 30px; line-height: 1.6; }
+
+        input {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px; width: 100%; border-radius: 20px; color: white;
+            text-align: center; font-size: 1.4rem; outline: none; margin-bottom: 25px; letter-spacing: 8px;
+        }
+
+        .main-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white; border: none; padding: 18px 30px; border-radius: 100px;
+            font-size: 0.85rem; font-weight: 800; text-transform: uppercase; cursor: pointer; width: 100%;
+        }
+
+        /* --- FINAL CELEBRATION STYLING --- */
+        .celebration-wrap {
+            position: relative;
+            text-align: center;
+            z-index: 100;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .final-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px var(--primary));
+            margin-bottom: 20px;
+        }
+
+        .happy-bday {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .ahbebty {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 51, 102, 0.5);
+            animation: pulseHeart 2s infinite;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .final-note {
+            font-size: 1.3rem;
+            font-weight: 200;
+            margin-top: 20px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Floating Love Bubbles */
+        .love-bubble {
+            position: fixed;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+            font-weight: 800;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-ticker-container">
+        <div class="ticker-row scroll-right">
+            <span class="ticker-text">rayhanattiiii</span><span class="ticker-text">rayhanattiiii</span>
+        </div>
+        <div class="ticker-row scroll-left">
+            <span class="ticker-text">rayhanattiii</span><span class="ticker-text">rayhanattiiii</span>
+        </div>
+        <div class="ticker-row scroll-right">
+            <span class="ticker-text">rayhanattiii</span><span class="ticker-text">rayhanattiiii</span>
+        </div>
+    </div>
+    <main>
+        <div id="lock-screen" class="glass-card">
+            <span class="step-tag">coode</span>
+            <h2>dkhli code hna ❤️</h2>
+            <input type="password" id="passInput" placeholder="joj klmat">
+            <button class="main-btn" onclick="checkUnlockCode()">ah</button>
+        </div>
+
+        <div id="gate-page" class="glass-card hidden">
+            <span class="step-tag">BIENVENUE</span>
+            <h2 id="gate-text">jrbi tqoli laaa ? ✨</h2>
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                <button class="main-btn" onclick="startExperience()">Ah</button>
+                <button class="main-btn" style="background: rgba(255,255,255,0.05);" onclick="handleNo()">La</button>
+            </div>
+        </div>
+
+        <div id="main-card" class="glass-card hidden">
+            <div id="content-area"></div>
+        </div>
+
+        <div id="celebration" class="celebration-wrap hidden">
+            <div class="final-icon">✨ 🎁 ✨</div>
+            <h1 class="happy-bday">Happy Birthday</h1>
+            <h1 class="ahbebty">ahbebty</h1>
+            <p class="final-note">Kanbgheek bzeeef ❤️</p>
+            <div style="margin-top: 40px; font-size: 2rem; opacity: 0.6;">♾️</div>
+        </div>
+    </main>
+    <script>
+        const SECRET_CODE = "emira duali";
+        let currentIdx = 0;
+        const questions = [
+            { step: "01", text: "Wach mt2ekda tkmli?", btn: "Ah ❤️" },
+            { step: "02", text: "zeeeed?", btn: "Kammel..." },
+            { step: "03", text: "wach mt2eeeekda db?", btn: "Zid..." },
+            { step: "04", text: "wach darori?", btn: "zeed" },
+            { step: "05", text: "lla yeeehdik ?", btn: "9erebt n-tiy9" },
+            { step: "06", text: "ewaaaa la?", btn: "Msta3da bzaf" },
+            { step: "07", text: "tzidi?", btn: "oukha" }
+        ];
+        function checkUnlockCode() {
+            const val = document.getElementById('passInput').value;
+            if(val.toLowerCase() === SECRET_CODE) {
+                gsap.to("#lock-screen", {opacity: 0, scale: 0.9, duration: 0.5, onComplete: () => {
+                    document.getElementById('lock-screen').classList.add('hidden');
+                    document.getElementById('gate-page').classList.remove('hidden');
+                    gsap.from("#gate-page", {opacity: 0, y: 20});
+                }});
+            } else {
+                gsap.to("#lock-screen", {x: 10, repeat: 5, yoyo: true, duration: 0.05});
+            }
+        }
+        function handleNo() { document.getElementById('gate-text').innerText = "makhdamach hhhh"; }
+
+        function startExperience() {
+            gsap.to("#gate-page", {opacity: 0, duration: 0.4, onComplete: () => {
+                document.getElementById('gate-page').classList.add('hidden');
+                document.getElementById('main-card').classList.remove('hidden');
+                renderStep();
+            }});
+        }
+        function renderStep() {
+            const area = document.getElementById('content-area');
+            const q = questions[currentIdx];
+            gsap.fromTo(area, {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.4});
+            area.innerHTML = `
+                <span class="step-tag">STEP ${q.step}</span>
+                <h2>${q.text}</h2>
+                <button class="main-btn" onclick="nextAction()">${q.btn}</button>
+            `;
+        }
+        function nextAction() {
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
+                renderStep();
+            } else {
+                showFinalCelebration();
+            }
+        }
+        function createLoveBubble() {
+            const words = ["Amour", "Mon Tout", "Habibi", "Always", "Forever", "Life"];
+            const b = document.createElement('div');
+            b.className = 'love-bubble';
+            b.innerText = words[Math.floor(Math.random() * words.length)];
+            b.style.left = Math.random() * 100 + "vw";
+            b.style.top = Math.random() * 100 + "vh";
+            document.body.appendChild(b);
+            gsap.fromTo(b, {opacity: 0, scale: 0.5}, {opacity: 0.4, scale: 1.2, duration: 2, yoyo: true, repeat: 1, onComplete: () => b.remove()});
+        }
+
+        function showFinalCelebration() {
+            document.getElementById('main-card').classList.add('hidden');
+            const celeb = document.getElementById('celebration');
+            celeb.classList.remove('hidden');
+            
+            // GSAP Final Entrance
+            gsap.from(".final-icon", {scale: 0, rotation: 180, duration: 1, ease: "back.out(1.7)"});
+            gsap.from(".happy-bday", {opacity: 0, y: 20, delay: 0.5, duration: 1});
+            gsap.from(".ahbebty", {opacity: 0, scale: 1.5, delay: 0.8, duration: 1.2, ease: "power4.out"});
+            gsap.from(".final-note", {opacity: 0, delay: 1.5, duration: 1});
+
+            // Effects
+            setInterval(createLoveBubble, 600);
+            
+            const duration = 15 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff3366', '#ffffff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff3366', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
